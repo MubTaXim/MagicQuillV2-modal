@@ -113,6 +113,8 @@ class KontextEditModel():
         )
         self.pipe.transformer = transformer
         self.pipe.to(self.device, dtype=torch.bfloat16)
+        # 80GB GPU is enough, no need for CPU offload (much faster!)
+        # self.pipe.enable_model_cpu_offload()
 
         control_lora_config = {
             "local": {
@@ -252,12 +254,21 @@ class KontextEditModel():
             if lineart_output is None:
                 raise ValueError("Preprocessor failed to generate lineart.")
 
+            # DEBUG: Print mask info before modification
+            print(f"DEBUG edge_edit: add_mask shape={add_mask.shape}, sum={torch.sum(add_mask).item():.2f}")
+            print(f"DEBUG edge_edit: remove_mask shape={remove_mask.shape}, sum={torch.sum(remove_mask).item():.2f}")
+            print(f"DEBUG edge_edit: lineart_output shape={lineart_output.shape}")
+
             # Apply user sketches to the lineart
             add_mask_resized = F.interpolate(add_mask.unsqueeze(0).float(), size=(lineart_output.shape[1], lineart_output.shape[2]), mode='nearest').squeeze(0)
             remove_mask_resized = F.interpolate(remove_mask.unsqueeze(0).float(), size=(lineart_output.shape[1], lineart_output.shape[2]), mode='nearest').squeeze(0)
 
             bool_add_mask_resized = (add_mask_resized > 0.5)
             bool_remove_mask_resized = (remove_mask_resized > 0.5)
+
+            # DEBUG: Print resized mask stats
+            print(f"DEBUG edge_edit: add_mask_resized pixels > 0.5: {torch.sum(bool_add_mask_resized).item()}")
+            print(f"DEBUG edge_edit: remove_mask_resized pixels > 0.5: {torch.sum(bool_remove_mask_resized).item()}")
 
             lineart_output[bool_remove_mask_resized] = 0.0
             lineart_output[bool_add_mask_resized] = 1.0

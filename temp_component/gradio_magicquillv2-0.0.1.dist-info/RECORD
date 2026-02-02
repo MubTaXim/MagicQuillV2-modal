@@ -1,0 +1,10 @@
+gradio_magicquillv2/__init__.py,sha256=aW9DudNreauhgJbcd7c70kUYO-QbOQTX33bTDsN7MMo,68
+gradio_magicquillv2/magicquill.pyi,sha256=p-OlGuxDeOFaEq4zRDMZ7cbOF2R9cuVNxt0uzFOA3FM,2991
+gradio_magicquillv2/magicquillv2.py,sha256=riG52OeLKhQpUxIzG6qgQzOD4uG7ZV0uozR7BDeo8Qw,1428
+gradio_magicquillv2/magicquillv2.pyi,sha256=fXssJexnjAwJD39qXDrJPc8R7NOxI7L5C9jBOVrk7wE,1690
+gradio_magicquillv2/templates/component/index.js,sha256=AiscOFWVgooKNZUNl1PobyTlFAyMgzElZ3fU4442x-I,958783
+gradio_magicquillv2/templates/component/style.css,sha256=5wJc4pTpcLXw36mMYeVdNjku3mQnYcjM8nQvj1iL3FA,13075
+gradio_magicquillv2/templates/example/index.js,sha256=y1-3P1_0RUCLW1Je0bjbiR5znnlyOrWFRLRcmJs4HC8,2291
+gradio_magicquillv2-0.0.1.dist-info/METADATA,sha256=1RsjWhgkr4tTdmThepGcr7XaH_qFBsBeiiHqqh9LCsk,12027
+gradio_magicquillv2-0.0.1.dist-info/WHEEL,sha256=WLgqFyCfm_KASv4WHyYy0P3pM_m7J5L9k2skdKLirC8,87
+gradio_magicquillv2-0.0.1.dist-info/RECORD,,

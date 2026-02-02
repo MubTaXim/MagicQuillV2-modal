@@ -37,8 +37,6 @@ css = """
 }
 """
 
-url = "http://localhost:7860"
-
 def generate(merged_image, total_mask, original_image, add_color_image, add_edge_mask, remove_edge_mask, fill_mask, add_prop_image, positive_prompt, negative_prompt, fine_edge, fix_perspective, grow_size, edge_strength, color_strength, local_strength, seed, steps, cfg):
     print("prompt is:", positive_prompt)
     print("other parameters:", negative_prompt, fine_edge, fix_perspective, grow_size, edge_strength, color_strength, local_strength, seed, steps, cfg)
@@ -150,7 +148,7 @@ def generate_image_handler(x, negative_prompt, fine_edge, fix_perspective, grow_
 
 with gr.Blocks(title="MagicQuill V2") as demo:
     with gr.Row():
-        ms = MagicQuillV2()
+        ms = MagicQuillV2(url="")
 
     with gr.Row():
         with gr.Column():
@@ -240,8 +238,8 @@ app.add_middleware(
 )
 
 def get_root_url(request: Request, route_path: str, root_path: str | None):
-    print(root_path)
-    return root_path
+    # For Modal deployment, return empty string to use relative URLs
+    return ""
 gr.route_utils.get_root_url = get_root_url
 
 @app.post("/magic_quill/process_background_img")
@@ -342,7 +340,7 @@ async def segmentation(request: Request):
         "segmentation_bbox": seg_bbox
     }
 
-app = gr.mount_gradio_app(app, demo, "/")
+app = gr.mount_gradio_app(app, demo, path="/")
 
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=7860)
